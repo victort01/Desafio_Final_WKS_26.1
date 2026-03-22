@@ -1,0 +1,108 @@
+Table CLIENTE {
+  cliente_id int [pk]
+  nome varchar [not null]
+  cpf varchar [unique, not null]
+  data_nascimento date
+  telefone varchar [not null]
+  email varchar [unique, not null]
+  endereco varchar [not null]
+  cidade varchar [not null]
+  estado varchar [not null]
+  cep varchar [not null]
+  data_cadastro date [not null]
+  status varchar [not null]
+}
+
+Table FUNCIONARIO {
+  funcionario_id int [pk]
+  nome varchar [not null]
+  cpf varchar [unique, not null]
+  matricula varchar [unique, not null]
+  cargo varchar [not null]
+  telefone varchar [not null]
+  email varchar [unique, not null]
+  data_admissao date [not null]
+  salario decimal [not null]
+  status varchar [not null]
+  endereco varchar [not null]
+  cidade varchar [not null]
+}
+
+Table VEICULO {
+  veiculo_id int [pk]
+  placa varchar [unique, not null]
+  chassi varchar [unique, not null]
+  renavam varchar [unique, not null]
+  modelo varchar [not null]
+  marca varchar [not null]
+  cor varchar [not null]
+  ano_fabricacao int [not null]
+  categoria varchar [not null]
+  valor_diaria decimal [not null]
+  status varchar [not null]
+  km_atual int [not null]
+}
+
+Table ALUGUEL {
+  aluguel_id int [pk]
+  cliente_id int [not null, ref: > CLIENTE.cliente_id]
+  funcionario_id int [not null, ref: > FUNCIONARIO.funcionario_id]
+  veiculo_id int [not null, ref: > VEICULO.veiculo_id]
+  data_inicio date [not null]
+  data_fim_prevista date [not null]
+  data_fim_real date
+  valor_diaria decimal [not null]
+  valor_total decimal [not null]
+  status varchar [not null]
+  observacao varchar
+  criado_em datetime [not null]
+}
+
+Table PAGAMENTO {
+  pagamento_id int [pk]
+  aluguel_id int [unique, not null, ref: > ALUGUEL.aluguel_id]
+  valor_pago decimal [not null]
+  data_pagamento date [not null]
+  metodo varchar [not null]
+  status varchar [not null]
+  multa decimal [not null, default: 0]
+  desconto decimal [not null, default: 0]
+  numero_transacao varchar
+  observacao varchar
+}
+
+Table MANUTENCAO {
+  manutencao_id int [pk]
+  veiculo_id int [not null, ref: > VEICULO.veiculo_id]
+  funcionario_id int [not null, ref: > FUNCIONARIO.funcionario_id]
+  data_abertura date [not null]
+  data_inicio date [not null]
+  data_fim date
+  descricao_servico varchar [not null]
+  custo decimal [not null]
+  status varchar [not null]
+  km_veiculo int [not null]
+  observacao varchar
+}
+
+Table SERVICO_ADICIONAL {
+  servico_id int [pk]
+  nome varchar [not null]
+  descricao varchar
+  valor_base decimal [not null]
+  categoria varchar [not null]
+  ativo varchar [not null]
+  criado_em datetime [not null]
+  atualizado_em datetime
+}
+
+Table ALUGUEL_SERVICO {
+  aluguel_id int [pk, not null, ref: > ALUGUEL.aluguel_id]
+  servico_id int [pk, not null, ref: > SERVICO_ADICIONAL.servico_id]
+  quantidade int [not null]
+  valor_unitario decimal [not null]
+  valor_total_item decimal [not null]
+  observacao varchar
+  criado_em datetime [not null]
+  status_item varchar [not null]
+}
